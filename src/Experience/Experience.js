@@ -39,6 +39,8 @@ export default class Experience
         //config
         this.config = {}
         this.config.touch = false
+        this.sceneActive = false
+        this.warmupFrames = 0
         window.addEventListener('touchstart', () =>
         {
             this.config.touch = true
@@ -90,7 +92,15 @@ export default class Experience
     {
         this.camera.update()
         this.world.update()
-        this.postProcessing.update()
+        if(this.sceneActive)
+        {
+            this.postProcessing.update()
+        }
+        else if(this.postProcessing.finalComposer && this.warmupFrames > 0)
+        {
+            this.warmupFrames--
+            this.postProcessing.update()
+        }
         this.animations.update()
         this.performance.update()
     }

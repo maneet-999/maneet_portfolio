@@ -190,7 +190,19 @@ export default class Controller
         // Enter
         this.projectControls.projectEnter = async () =>
         {
-            console.log('projectEnter')
+            // EDIT: one link per project card (slot A1..B4 = projects1..8)
+            const URLS = {
+                projects1: 'https://ab-audit-maneet.streamlit.app',
+                projects2: 'https://github.com/maneet-999/earnings-deception-detector',
+                projects3: 'https://github.com/maneet-999',
+                projects4: 'https://github.com/maneet-999',
+                projects5: 'https://github.com/maneet-999',
+                projects6: 'https://github.com/maneet-999',
+                projects7: 'https://github.com/maneet-999',
+                projects8: 'https://github.com/maneet-999'
+            }
+            const url = URLS[this.logic.mode]
+            if(url) window.open(url, '_blank')
         }
     }
 
@@ -233,7 +245,7 @@ export default class Controller
                 this.sounds.playClick()
                 this.menuControls.buttonIndicator(obj, color)
                 await this.sleep(250)
-                window.open('https://medium.com/@jesse-zhou', '_blank')
+                window.open('https://github.com/maneet-999', '_blank')
             }
         }
         this.menuControls.aboutMe = async (obj, color) =>
@@ -510,7 +522,7 @@ export default class Controller
             if(this.resources.video['tvScreenVideoTexture'].paused)
             {this.resources.video['tvScreenVideoTexture'].play()}
             else {
-                window.open('https://www.youtube.com/watch?v=fYcphQibLek', '_blank');
+                window.open('https://github.com/maneet-999', '_blank');
                 this.resources.video['tvScreenVideoTexture'].pause()
             }
         }
@@ -587,7 +599,7 @@ export default class Controller
         {
             if(this.logic.buttonsLocked === false && (this.logic.mode === 'aboutMe' || this.logic.mode === 'skills' || this.logic.mode === 'experience'))
             {
-                window.open('https://twitter.com/Jessezhouu', '_blank');
+                // no Twitter/X account: left empty on purpose
             }
             
         }
@@ -596,7 +608,7 @@ export default class Controller
         {
             if(this.logic.buttonsLocked === false && (this.logic.mode === 'aboutMe' || this.logic.mode === 'skills' || this.logic.mode === 'experience'))
             {
-                window.open('https://www.linkedin.com/in/jessezhou1998', '_blank');
+                window.open('https://www.linkedin.com/in/maneet-gupta999', '_blank');
             }
             
         }
@@ -605,7 +617,7 @@ export default class Controller
         {
             if(this.logic.buttonsLocked === false && (this.logic.mode === 'aboutMe' || this.logic.mode === 'skills' || this.logic.mode === 'experience'))
             {
-                window.open('https://github.com/enderh3art', '_blank');
+                window.open('https://github.com/maneet-999', '_blank');
             }
             
         }
@@ -614,7 +626,7 @@ export default class Controller
         {
             if(this.logic.buttonsLocked === false && (this.logic.mode === 'aboutMe' || this.logic.mode === 'skills' || this.logic.mode === 'experience'))
             {
-                window.open('https://medium.com/@jesse-zhou', '_blank');
+                // no Medium account: left empty on purpose
             }
             
         }
@@ -623,7 +635,7 @@ export default class Controller
         {
             if(this.logic.buttonsLocked === false && (this.logic.mode === 'aboutMe' || this.logic.mode === 'skills' || this.logic.mode === 'experience'))
             {
-                window.location.href='mailto:jessezhouu@gmail.com'
+                window.open('https://mail.google.com/mail/?view=cm&fs=1&to=maneetgupta18@gmail.com', '_blank')
             }
             
         }

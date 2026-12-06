@@ -56,13 +56,7 @@ export default class RayCaster
             )
             this.aboutMeHitBox.position.set(-4,-1.83,-5.1)
 
-            this.creditsHitBox = new THREE.Mesh(
-                new THREE.BoxGeometry( 0.4, 0.4, 1.4 ),
-                this.hitBoxMaterial
-            )
-            this.creditsHitBox.position.set(-4,-2.3,-5.03)
-
-            this.signHitBoxes.add(this.projectsHitBox, this.jZhouHitBox, this.articlesHitBox,this.aboutMeHitBox, this.creditsHitBox )
+            this.signHitBoxes.add(this.projectsHitBox, this.jZhouHitBox, this.articlesHitBox,this.aboutMeHitBox )
             this.signHitBoxes.visible = false
             this.scene.add(this.signHitBoxes)
 
@@ -207,48 +201,41 @@ export default class RayCaster
 
             this.scene.add(this.aboutMeBoxes)
 
-            // Create social Hitboxes
+            // Create social Hitboxes (LinkedIn, GitHub, Mail only)
 
             this.socials = new THREE.Group()
 
-            this.socialButtonGeometry = new THREE.PlaneGeometry( 0.13, 0.13 )
-
-            this.twitterSocialButton = new THREE.Mesh(
-                this.socialButtonGeometry,
-                this.hitBoxMaterial
-            )
-            this.twitterSocialButton.position.set(-0.27, 3.05, 0.58)
+            this.socialButtonGeometry = new THREE.PlaneGeometry( 0.16, 0.16 )
 
             this.linkedInSocialButton = new THREE.Mesh(
                 this.socialButtonGeometry,
                 this.hitBoxMaterial
             )
-            this.linkedInSocialButton.position.set(-0.131, 3.05, 0.58)
 
             this.gitHubSocialButton = new THREE.Mesh(
                 this.socialButtonGeometry,
                 this.hitBoxMaterial
             )
-            this.gitHubSocialButton.position.set(-0.01, 3.05, 0.58)
-
-            this.mediumSocialButton = new THREE.Mesh(
-                this.socialButtonGeometry,
-                this.hitBoxMaterial
-            )
-            this.mediumSocialButton.position.set(0.115, 3.05, 0.58)
 
             this.mailSocialButton = new THREE.Mesh(
                 this.socialButtonGeometry,
                 this.hitBoxMaterial
             )
-            this.mailSocialButton.position.set(0.245, 3.05, 0.58)
-
-            this.socials.add(this.twitterSocialButton, this.linkedInSocialButton, this.gitHubSocialButton, this.mediumSocialButton, this.mailSocialButton)
 
             if(this.config.vertical === true)
             {
-                this.socials.translateX(0.36)
+                this.linkedInSocialButton.position.set(0.430, 3.05, 0.58)
+                this.gitHubSocialButton.position.set(0.660, 3.05, 0.58)
+                this.mailSocialButton.position.set(0.890, 3.05, 0.58)
             }
+            else
+            {
+                this.linkedInSocialButton.position.set(-0.441, 3.05, 0.58)
+                this.gitHubSocialButton.position.set(-0.268, 3.05, 0.58)
+                this.mailSocialButton.position.set(-0.095, 3.05, 0.58)
+            }
+
+            this.socials.add(this.linkedInSocialButton, this.gitHubSocialButton, this.mailSocialButton)
 
             this.socials.visible = false
             this.scene.add(this.socials)
@@ -264,8 +251,7 @@ export default class RayCaster
 
             this.scene.add(this.hologramHitBox)
 
-            // Create large object hitboxes
-
+            // Create large object hitboxes (tapri replaced arcade machine, so only vending machine is clickable)
             this.vendingMachineHitBox = new THREE.Mesh(
                 new THREE.BoxGeometry( 1.6, 3.1, 1.6 ),
                 this.hitBoxMaterial
@@ -273,14 +259,7 @@ export default class RayCaster
             this.vendingMachineHitBox.position.set(1.15,-1.1,2.1)
             this.vendingMachineHitBox.visible = false
 
-            this.arcadeMachineHitBox = new THREE.Mesh(
-                new THREE.BoxGeometry( 1.3, 2.9, 1.8 ),
-                this.hitBoxMaterial
-            )
-            this.arcadeMachineHitBox.position.set(-0.58,-1.5,2.25)
-            this.arcadeMachineHitBox.visible = false
-
-            this.scene.add(this.vendingMachineHitBox, this.arcadeMachineHitBox)
+            this.scene.add(this.vendingMachineHitBox)
 
 
             // Debug
@@ -296,7 +275,6 @@ export default class RayCaster
                         this.jZhouHitBox.visible = this.hitBoxVisibility.visible
                         this.articlesHitBox.visible = this.hitBoxVisibility.visible
                         this.aboutMeHitBox.visible = this.hitBoxVisibility.visible
-                        this.creditsHitBox.visible = this.hitBoxVisibility.visible
                         this.project1.visible = this.hitBoxVisibility.visible
                         this.project2.visible = this.hitBoxVisibility.visible
                         this.project3.visible = this.hitBoxVisibility.visible
@@ -319,7 +297,6 @@ export default class RayCaster
                 this.ramenShop.jZhouBlack, this.ramenShop.jZhouPink,
                 this.ramenShop.articlesWhite,this.ramenShop.articlesRed,
                 this.ramenShop.aboutMeBlack,this.ramenShop.aboutMeBlue,
-                this.ramenShop.creditsBlack,this.ramenShop.creditsOrange,
 
                 //projects
                 this.project1, 
@@ -338,9 +315,6 @@ export default class RayCaster
                 this.aboutMeScreens, 
                 this.skills, 
                 this.experience,
-
-                // arcadeScreen
-                this.ramenShop.arcadeScreen,
 
                 // Models
                 this.ramenShop.ramenShop,
@@ -366,12 +340,10 @@ export default class RayCaster
                 this.ramenShop.smallScreen5,
 
                 // socials
-                this.twitterSocialButton,
                 this.linkedInSocialButton,
                 this.gitHubSocialButton,
-                this.mediumSocialButton,
                 this.mailSocialButton
-            ]
+            ].filter(Boolean)
 
             // touch objects
             if(this.config.touch == true)
@@ -380,29 +352,29 @@ export default class RayCaster
                     this.projectsHitBox,
                     this.jZhouHitBox,
                     this.articlesHitBox,
-                    this.aboutMeHitBox,
-                    this.creditsHitBox)
+                    this.aboutMeHitBox)
             }
             else 
             {
                 this.objectsToTest.push(
-                    this.ramenShop.projectsRed,this.ramenShop.projectsWhite,
-                    this.ramenShop.jZhouBlack, this.ramenShop.jZhouPink,
-                    this.ramenShop.articlesWhite,this.ramenShop.articlesRed,
-                    this.ramenShop.aboutMeBlack,this.ramenShop.aboutMeBlue,
-                    this.ramenShop.creditsBlack,this.ramenShop.creditsOrange,
+                    ...[
+                        this.ramenShop.projectsRed,this.ramenShop.projectsWhite,
+                        this.ramenShop.jZhouBlack, this.ramenShop.jZhouPink,
+                        this.ramenShop.articlesWhite,this.ramenShop.articlesRed,
+                        this.ramenShop.aboutMeBlack,this.ramenShop.aboutMeBlue,
+                    ].filter(Boolean)
                 )
             }
 
             // add the machines
 
-            this.machinesToTest = [this.vendingMachineHitBox, this.arcadeMachineHitBox, this.ramenShop.bigScreen,
+            this.machinesToTest = [this.vendingMachineHitBox, this.ramenShop.bigScreen,
 
                 //obstructors
-                this.ramenShop.ramenShop,
+                ...(this.ramenShop.ramenShopBakedParts || []),
                 this.ramenShop.machines,
                 this.ramenShop.floor,
-                this.ramenShop.misc,
+                ...(this.ramenShop.miscBakedParts || []),
                 this.ramenShop.bigScreen,
                 this.ramenShop.littleTVScreen,
                 this.ramenShop.tallScreen,
@@ -413,7 +385,7 @@ export default class RayCaster
                 this.ramenShop.smallScreen3,
                 this.ramenShop.smallScreen4,
                 this.ramenShop.smallScreen5,
-            ]
+            ].filter(Boolean)
 
             this.touchedPoints = []
 
@@ -490,12 +462,6 @@ export default class RayCaster
                     this.controller.menuControls.aboutMe(this.ramenShop.aboutMeBlack, 'black')
                     break
 
-                case this.ramenShop.creditsBlack:
-                case this.ramenShop.creditsOrange:
-                case this.creditsHitBox:
-                    this.controller.menuControls.credits(this.ramenShop.creditsBlack, 'black')
-                    break
-
                 //projects
 
                 case this.project1:
@@ -553,10 +519,6 @@ export default class RayCaster
                     break
         
                 //screens
-                case this.ramenShop.arcadeScreen:
-                    this.controller.screenControls.arcadeScreen()
-                    break
-
                 case this.hologramHitBox:
                     this.hologram.breakHologram()
                     break
@@ -596,20 +558,12 @@ export default class RayCaster
                     break
 
                 // Socials
-                case this.twitterSocialButton:
-                    this.controller.socialControls.twitter()
-                    break
-
                 case this.linkedInSocialButton:
                     this.controller.socialControls.linkedIn()
                     break
                 
                 case this.gitHubSocialButton:
                     this.controller.socialControls.gitHub()
-                    break
-
-                case this.mediumSocialButton:
-                    this.controller.socialControls.medium()
                     break
                 
                 case this.mailSocialButton:
@@ -630,10 +584,6 @@ export default class RayCaster
                 // Menu
                 case this.vendingMachineHitBox:
                     this.controller.menuControls.projects(this.ramenShop.projectsWhite, 'white')
-                    break
-
-                case this.arcadeMachineHitBox:
-                    this.controller.menuControls.credits(this.ramenShop.creditsBlack, 'black')
                     break
 
                 case this.ramenShop.bigScreen:

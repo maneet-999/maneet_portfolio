@@ -22,6 +22,7 @@ export default class Animations
         {
             // Setup
             this.ramenShop = this.experience.world.ramenShop
+            this.environment = this.experience.world.environment
             this.hologram = this.experience.world.hologram
             this.controller = this.experience.controller
             this.materials = this.experience.materials
@@ -55,6 +56,10 @@ export default class Animations
             {this.materials.hologramBaseMaterial.uniforms.uTime.value = this.time.elapsed * 0.001}
             {this.materials.bigScreenMaterial.uniforms.uTime.value = -this.time.elapsed * 0.001}
             {this.materials.vendingMachineScreenMaterial.uniforms.uTime.value = -this.time.elapsed * 0.001}
+            if(this.environment && this.environment.poleLampLight)
+            {
+                this.environment.poleLampLight.intensity = 2.2 + Math.sin(this.time.elapsed * 0.0022) * 0.12
+            }
         }
     }
 

@@ -1,6 +1,7 @@
 import * as THREE from 'three'
 import Experience from './Experience.js'
 import EventEmitter from './Utils/EventEmitter.js'
+import DumplingLoader from './Utils/DumplingLoader.js'
 
 export default class PreLoader extends EventEmitter
 {
@@ -15,40 +16,58 @@ export default class PreLoader extends EventEmitter
         this.sizes = this.experience.sizes
         this.overlay = document.querySelector('.overlay')
         this.cooking = document.querySelector('#cooking')
-        this.startButton = document.querySelector('.start')       
-
-
+        this.startButton = document.querySelector('.start')
+        this.dumplingLoader = new DumplingLoader()
 
         // Progress
         this.resources.on('itemLoaded', () =>
         {
             this.progressRatio = (this.resources.loaded + 1)/ this.resources.toLoad
-            
-            document.getElementById("progressPercentage").innerHTML = Math.trunc(this.progressRatio * 100)
+            this.dumplingLoader.setProgress(this.progressRatio)
         })
 
         //Loaded
         this.resources.on('ready', () =>
         {
+            this.dumplingLoader.setProgress(1)
 
+            // Briefly hold at 100%, then crossfade cleanly into the START button
             window.setTimeout(() =>
             {
                 this.cooking.classList.add('fade')
-            }, 1500)
+            }, 500)
 
             window.setTimeout(() =>
             {
                 this.readyScreen()
-            }, 2500)
+            }, 1050)
         })
     }
     
     readyScreen()
     {
-        this.cooking.remove()
-        this.startButton.style.display = "inline"
-        this.startButton.classList.add('fadeIn')
+        // Trigger smooth GPU opacity + scale transition on next frame
+        window.requestAnimationFrame(() =>
+        {
+            this.startButton.classList.add('fadeIn')
+        })
+
+        window.setTimeout(() =>
+        {
+            this.dumplingLoader.destroy()
+            this.cooking.remove()
+        }, 300)
+
+        // Warm up WebGL shaders after both fade-out and START fade-in complete
+        window.setTimeout(() =>
+        {
+            if(!this.experience.sceneActive) this.experience.warmupFrames = 1
+        }, 800)
+
         this.startButton.addEventListener("click", async () => {
+
+            // Wake full 3D post-processing right as the black overlay fades out
+            this.experience.sceneActive = true
 
             // Remove overlay and button
             this.overlay.classList.add('fade')
@@ -58,7 +77,7 @@ export default class PreLoader extends EventEmitter
             {
                 this.startButton.remove()
                 this.overlay.remove()
-            }, 2000)
+            }, 1200)
 
             // Trigger start events
             this.controller = this.experience.controller

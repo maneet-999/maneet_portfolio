@@ -16,6 +16,7 @@ export default class World
         this.resources.on('ready', () =>
         {
             // Setup
+            this.environment = new Environment()
             this.ramenShop = new RamenShop()
             this.hologram = new Hologram()
             this.reflections = new Reflections()

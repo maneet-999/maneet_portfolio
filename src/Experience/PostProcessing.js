@@ -52,9 +52,9 @@ export default class PostProcessing
         bloomLayer.set( this.BLOOM_SCENE )
 
         this.bloomParams = {}
-        this.bloomParams.bloomStrength = 1.3
+        this.bloomParams.bloomStrength = 1.65
         this.bloomParams.bloomThreshold = 0
-        this.bloomParams.bloomRadius = 1
+        this.bloomParams.bloomRadius = 1.15
 
         darkMaterial = new THREE.MeshBasicMaterial( { color: "black" } )
         materials = {}
@@ -62,19 +62,31 @@ export default class PostProcessing
 
     setBloomObjects()
     {
-        this.ramenShop.chinese.layers.enable(this.BLOOM_SCENE)
-        this.ramenShop.neonBlue.layers.enable(this.BLOOM_SCENE)
-        this.ramenShop.neonPink.layers.enable(this.BLOOM_SCENE)
-        this.ramenShop.neonYellow.layers.enable(this.BLOOM_SCENE)
-        this.ramenShop.neonGreen.layers.enable(this.BLOOM_SCENE)
-        this.ramenShop.whiteButton.layers.enable(this.BLOOM_SCENE)
-        this.ramenShop.redLED.layers.enable(this.BLOOM_SCENE)
-        this.ramenShop.greenLED.layers.enable(this.BLOOM_SCENE)
-        this.ramenShop.portalLight.layers.enable(this.BLOOM_SCENE)
-        this.ramenShop.storageLight.layers.enable(this.BLOOM_SCENE)
-        this.ramenShop.poleLight.layers.enable(this.BLOOM_SCENE)
-        this.ramenShop.arcadeRim.layers.enable(this.BLOOM_SCENE)
-        this.ramenShop.hologramBase.layers.enable(this.BLOOM_SCENE)
+        const targets = [
+            this.ramenShop.chinese,
+            this.ramenShop.neonBlue,
+            this.ramenShop.neonPink,
+            this.ramenShop.neonYellow,
+            this.ramenShop.neonGreen,
+            this.ramenShop.whiteButton,
+            this.ramenShop.redLED,
+            this.ramenShop.greenLED,
+            this.ramenShop.portalLight,
+            this.ramenShop.storageLight,
+            this.ramenShop.poleLight,
+            this.ramenShop.arcadeRim,
+            this.ramenShop.hologramBase,
+            this.ramenShop.utilityPoleLampGlobe,
+            ...(this.ramenShop.customGlowParts || [])
+        ]
+        for(const target of targets)
+        {
+            if(!target) continue
+            target.traverse((child) =>
+            {
+                if(child.isMesh) child.layers.enable(this.BLOOM_SCENE)
+            })
+        }
     }
 
     setRenderTarget()
@@ -114,6 +126,8 @@ export default class PostProcessing
         this.bloomPass.radius = this.bloomParams.bloomRadius
 
         this.bloomComposer = new EffectComposer(this.renderer.instance)
+        this.bloomComposer.setSize(this.sizes.width, this.sizes.height)
+        this.bloomComposer.setPixelRatio(1)
         this.bloomComposer.renderToScreen = false
         this.bloomComposer.addPass(this.renderPass)
         this.bloomComposer.addPass(this.bloomPass)
@@ -198,7 +212,7 @@ export default class PostProcessing
     resize()
     {
         if(this.bloomComposer) {this.bloomComposer.setSize(this.sizes.width, this.sizes.height)}
-        if(this.bloomComposer) {this.bloomComposer.setPixelRatio(Math.min(this.sizes.pixelRatio, 2))}
+        if(this.bloomComposer) {this.bloomComposer.setPixelRatio(1)}
         if(this.finalComposer) {this.finalComposer.setSize(this.sizes.width, this.sizes.height)}
         if(this.finalComposer) {this.finalComposer.setPixelRatio(Math.min(this.sizes.pixelRatio, 2))}
 

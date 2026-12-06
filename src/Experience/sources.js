@@ -3,18 +3,18 @@ export default [
     {
         name: 'ramenShopModel',
         type: 'gltfModel',
-        path: 'models/ramenShop/glTF/ramenShop.gltf'
+        path: 'models/ramenShop/glTF/final2.glb'
     },
     {
         name: 'ramenHologram',
         type: 'gltfModel',
-        path: 'models/ramenShop/glTF/ramenHologram.gltf'
+        path: 'models/ramenShop/glTF/dumplingHologram.gltf'
     },
     // Baked Textures
     {
         name: 'ramenShopBakedTexture',
-        type: 'KTX2Texture',
-        path: 'textures/baked/ramenShopBaked1024.ktx2'
+        type: 'texture',
+        path: 'textures/baked/ramenShopBaked1024_custom.png'
     },
     {
         name: 'machinesBakedTexture',
@@ -24,8 +24,8 @@ export default [
 
     {
         name: 'floorBakedTexture',
-        type: 'KTX2Texture',
-        path: 'textures/baked/floorBaked1024.ktx2'
+        type: 'texture',
+        path: 'textures/baked/floorBaked1024_custom.png'
     },
 
     {
@@ -38,6 +38,26 @@ export default [
         name: 'graphicsBakedTexture',
         type: 'KTX2Texture',
         path: 'textures/baked/graphicsBaked512.ktx2'
+    },
+    {
+        name: 'vendingHeaderTopTexture',
+        type: 'texture',
+        path: 'textures/baked/vendingHeaderTop_custom.png'
+    },
+    {
+        name: 'vendingHeaderVisorTexture',
+        type: 'texture',
+        path: 'textures/baked/vendingHeaderVisor_custom.png'
+    },
+    {
+        name: 'panStoreSignTexture',
+        type: 'texture',
+        path: 'textures/baked/panStoreSign_custom.png'
+    },
+    {
+        name: 'wallPowerwallTexture',
+        type: 'texture',
+        path: 'textures/baked/wallPowerwall_custom.png'
     },
     // Matcaps
     {
@@ -101,106 +121,105 @@ export default [
     // About Me Screens
     {
         name: 'bigScreenDefaultTexture',
-        type: 'KTX2Texture',
-        path: 'textures/screens/aboutMeScreens/bigScreenDefault.ktx2'
+        type: 'texture',
+        path: 'textures/screens/aboutMeScreens/bigScreenDefault_custom.png'
     },
 
     {
         name: 'bigScreenAboutMeTexture',
-        type: 'KTX2Texture',
-        path: 'textures/screens/aboutMeScreens/bigScreenAbout.ktx2'
+        type: 'texture',
+        path: 'textures/screens/aboutMeScreens/bigScreenAbout_custom.png'
     },
 
     {
         name: 'bigScreenSkillsTexture',
-        type: 'KTX2Texture',
-        path: 'textures/screens/aboutMeScreens/bigScreenSkills.ktx2'
+        type: 'texture',
+        path: 'textures/screens/aboutMeScreens/bigScreenSkills_custom.png'
     },
 
     {
         name: 'bigScreenExperienceTexture',
-        type: 'KTX2Texture',
-        path: 'textures/screens/aboutMeScreens/bigScreenExperience.ktx2'
+        type: 'texture',
+        path: 'textures/screens/aboutMeScreens/bigScreenExperience_custom.png'
     },
 
     {
         name: 'bigScreenAboutMeMobileTexture',
-        type: 'KTX2Texture',
-        path: 'textures/screens/aboutMeScreens/bigScreenAboutMobile.ktx2'
+        type: 'texture',
+        path: 'textures/screens/aboutMeScreens/bigScreenAboutMobile_custom.png'
     },
 
     {
         name: 'bigScreenSkillsMobileTexture',
-        type: 'KTX2Texture',
-        path: 'textures/screens/aboutMeScreens/bigScreenSkillsMobile.ktx2'
+        type: 'texture',
+        path: 'textures/screens/aboutMeScreens/bigScreenSkillsMobile_custom.png'
     },
 
     {
         name: 'bigScreenExperienceMobileTexture',
-        type: 'KTX2Texture',
-        path: 'textures/screens/aboutMeScreens/bigScreenExperienceMobile.ktx2'
+        type: 'texture',
+        path: 'textures/screens/aboutMeScreens/bigScreenExperienceMobile_custom.png'
     },
 
     // Projects
     {
         name: 'vendingMachineDefaultTexture',
-        type: 'KTX2Texture',
-        path: 'textures/screens/vendingMachineScreens/vendingMachineDefault.ktx2'
+        type: 'texture',
+        path: 'textures/screens/vendingMachineScreens/vendingMachineDefault_custom.png'
     },
 
     {
         name: 'vendingMachineMenuTexture',
-        type: 'KTX2Texture',
-        path: 'textures/screens/vendingMachineScreens/vendingMachineMenu.ktx2'
+        type: 'texture',
+        path: 'textures/screens/vendingMachineScreens/vendingMachineMenu_custom.jpg'
     },
-
 
     {
         name: 'project1Texture',
-        type: 'KTX2Texture',
-        path: 'textures/screens/vendingMachineScreens/project1.ktx2'
+        type: 'texture',
+        path: 'textures/screens/vendingMachineScreens/project1_custom.jpg'
     },
 
     {
         name: 'project2Texture',
-        type: 'KTX2Texture',
-        path: 'textures/screens/vendingMachineScreens/project2.ktx2'
+        type: 'texture',
+        path: 'textures/screens/vendingMachineScreens/project2_custom.jpg'
     },
 
     {
         name: 'project3Texture',
-        type: 'KTX2Texture',
-        path: 'textures/screens/vendingMachineScreens/project3.ktx2'
+        type: 'texture',
+        path: 'textures/screens/vendingMachineScreens/project3_custom.jpg'
     },
 
     {
         name: 'project4Texture',
-        type: 'KTX2Texture',
-        path: 'textures/screens/vendingMachineScreens/project4.ktx2'
+        type: 'texture',
+        path: 'textures/screens/vendingMachineScreens/project4_custom.jpg'
     },
 
     {
         name: 'project5Texture',
-        type: 'KTX2Texture',
-        path: 'textures/screens/vendingMachineScreens/project5.ktx2'
+        type: 'texture',
+        path: 'textures/screens/vendingMachineScreens/project5_custom.jpg'
     },
 
     {
         name: 'project6Texture',
-        type: 'KTX2Texture',
-        path: 'textures/screens/vendingMachineScreens/project6.ktx2'
+        type: 'texture',
+        path: 'textures/screens/vendingMachineScreens/project6_custom.jpg'
     },
 
     {
         name: 'project7Texture',
-        type: 'KTX2Texture',
-        path: 'textures/screens/vendingMachineScreens/project7.ktx2'
+        type: 'texture',
+        path: 'textures/screens/vendingMachineScreens/project7_custom.jpg'
     },
 
     {
         name: 'project8Texture',
-        type: 'KTX2Texture',
-        path: 'textures/screens/vendingMachineScreens/project8.ktx2'
+        type: 'texture',
+        path: 'textures/screens/vendingMachineScreens/project8_custom.jpg'
     },
 
 
@@ -240,73 +259,73 @@ export default [
 
     {
         name: 'smallScreenOne1',
-        type: 'basisTexture',
-        path: 'textures/screens/smallScreen1/1.basis'
+        type: 'texture',
+        path: 'textures/screens/smallScreen1/1_custom.jpg'
     },
     {
         name: 'smallScreenOne2',
-        type: 'basisTexture',
-        path: 'textures/screens/smallScreen1/2.basis'
+        type: 'texture',
+        path: 'textures/screens/smallScreen1/2_custom.jpg'
     },
     {
         name: 'smallScreenOne3',
-        type: 'basisTexture',
-        path: 'textures/screens/smallScreen1/3.basis'
+        type: 'texture',
+        path: 'textures/screens/smallScreen1/3_custom.jpg'
     },
     {
         name: 'smallScreenOne4',
-        type: 'basisTexture',
-        path: 'textures/screens/smallScreen1/4.basis'
+        type: 'texture',
+        path: 'textures/screens/smallScreen1/4_custom.jpg'
     },
     {
         name: 'smallScreenOne5',
-        type: 'basisTexture',
-        path: 'textures/screens/smallScreen1/5.basis'
+        type: 'texture',
+        path: 'textures/screens/smallScreen1/5_custom.jpg'
     },
 
     // smallScreen2 carousel
 
     {
         name: 'smallScreenTwo1',
-        type: 'basisTexture',
-        path: 'textures/screens/smallScreen2/1.basis'
+        type: 'texture',
+        path: 'textures/screens/smallScreen2/1_custom.jpg'
     },
     {
         name: 'smallScreenTwo2',
-        type: 'basisTexture',
-        path: 'textures/screens/smallScreen2/2.basis'
+        type: 'texture',
+        path: 'textures/screens/smallScreen2/2_custom.jpg'
     },
     {
         name: 'smallScreenTwo3',
-        type: 'basisTexture',
-        path: 'textures/screens/smallScreen2/3.basis'
+        type: 'texture',
+        path: 'textures/screens/smallScreen2/3_custom.jpg'
     },
     {
         name: 'smallScreenTwo4',
-        type: 'basisTexture',
-        path: 'textures/screens/smallScreen2/4.basis'
+        type: 'texture',
+        path: 'textures/screens/smallScreen2/4_custom.jpg'
     },
     {
         name: 'smallScreenTwo5',
-        type: 'basisTexture',
-        path: 'textures/screens/smallScreen2/5.basis'
+        type: 'texture',
+        path: 'textures/screens/smallScreen2/5_custom.jpg'
     },
 
     // sideScreen
 
     {
         name: 'sideScreen1Texture',
-        type: 'KTX2Texture',
-        path: 'textures/screens/sideScreens/sideScreen1.ktx2'
+        type: 'texture',
+        path: 'textures/screens/sideScreens/sideScreen1_custom.jpg'
     },
     {
         name: 'sideScreen2Texture',
-        type: 'KTX2Texture',
-        path: 'textures/screens/sideScreens/sideScreen2.ktx2'
+        type: 'texture',
+        path: 'textures/screens/sideScreens/sideScreen2_custom.jpg'
     },
     {
         name: 'sideScreen3Texture',
-        type: 'KTX2Texture',
-        path: 'textures/screens/sideScreens/sideScreen3.ktx2'
+        type: 'texture',
+        path: 'textures/screens/sideScreens/sideScreen3_custom.jpg'
     }
 ]

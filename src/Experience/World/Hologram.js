@@ -25,7 +25,7 @@ export default class Hologram
 
         this.animate = true
         this.positions = this.combineBuffer( this.ramenHologram.scene, 'position' )
-        this.createMesh( this.positions, this.scene, 0.0225, -0.1, 2, -0.95 )
+        this.createMesh( this.positions, this.scene, 0.032, -0.14, 0.95, -0.94 )
 
 
         this.started = false
@@ -43,6 +43,7 @@ export default class Hologram
 
     combineBuffer( model, bufferName ) 
     {
+        model.updateMatrixWorld( true );
         this.totalCount = 0;
     
         model.traverse( ( child ) => {
@@ -59,14 +60,25 @@ export default class Hologram
         this.combined = new Float32Array( this.totalCount );
     
         this.offset = 0;
+        const vertex = new THREE.Vector3();
     
         model.traverse(( child ) => {
     
             if ( child.isMesh ) {
     
                 this.buffer = child.geometry.attributes[ bufferName ];
-    
-                this.combined.set( this.buffer.array, this.offset );
+
+                if ( bufferName === 'position' ) {
+                    for ( let i = 0; i < this.buffer.count; i ++ ) {
+                        vertex.fromBufferAttribute( this.buffer, i );
+                        vertex.applyMatrix4( child.matrixWorld );
+                        this.combined[ this.offset + i * 3 ] = vertex.x;
+                        this.combined[ this.offset + i * 3 + 1 ] = vertex.y;
+                        this.combined[ this.offset + i * 3 + 2 ] = vertex.z;
+                    }
+                } else {
+                    this.combined.set( this.buffer.array, this.offset );
+                }
                 this.offset += this.buffer.array.length;
             }
         } );
@@ -82,7 +94,10 @@ export default class Hologram
     
         this.geometry.attributes.position.setUsage( THREE.DynamicDrawUsage );
 
-        this.mesh = new THREE.Points( this.geometry, new THREE.PointsMaterial( { size: .01, color: new THREE.Color( 0x00ffff ) } ) );
+        this.mesh = new THREE.Points(
+            this.geometry,
+            new THREE.PointsMaterial( { size: 0.008, color: new THREE.Color( 0x00ffff ), transparent: true, opacity: 0.85 } )
+        );
         this.mesh.scale.x = this.mesh.scale.y = this.mesh.scale.z = scale;
     
         this.mesh.position.x = x 
@@ -91,8 +106,9 @@ export default class Hologram
     
         scene.add( this.mesh );
         
+        this.floorY = 37;
         this.data = {
-            mesh: this.mesh, verticesDown: 0, verticesUp: 0, direction: 0, speed: 15, delay: 500,
+            mesh: this.mesh, verticesDown: 0, verticesUp: 0, direction: 0, speed: 25, delayMs: 600,
             start: 10,
         }
 
@@ -103,24 +119,23 @@ export default class Hologram
 
     raiseHologram()
     {
+        this.data.delayMs = 200;
         if ( this.data.verticesDown >= this.count ) {
                 this.data.direction = 1;
-                this.data.speed = 5;
+                this.data.speed = 9;
                 this.data.verticesDown = 0;
-                this.data.delay = 1000;
-
+                this.data.delayMs = 600;
         }
     }
 
     breakHologram()
     {
-        if ( this.data.verticesUp >= this.count && this.animate === true) {
+        if ( (this.data.direction === 0 && this.started === true || this.data.verticesUp >= this.count) && this.animate === true) {
                 this.sounds.playHologram()
                 this.data.direction = - 1;
-                this.data.speed = 15;
+                this.data.speed = 25;
                 this.data.verticesUp = 0;
-                this.data.delay = 50;
-
+                this.data.delayMs = 600;
         }
     }
 
@@ -148,77 +163,96 @@ export default class Hologram
 
             }
 
-            for ( let i = 0; i < this.count; i ++ ) {
+            if ( this.data.direction < 0 ) this.data.verticesDown = 0;
+            if ( this.data.direction > 0 ) this.data.verticesUp = 0;
 
-                this.px = this.positions.getX( i );
-                this.py = this.positions.getY( i );
-                this.pz = this.positions.getZ( i );
+            const dt = Math.min(this.time.delta, 50);
 
-                // falling down
-                if ( this.data.direction < 0 ) {
+            if ( this.data.direction !== 0 ) {
+                for ( let i = 0; i < this.count; i ++ ) {
 
-                    if ( this.py > 0 ) {
+                    this.px = this.positions.getX( i );
+                    this.py = this.positions.getY( i );
+                    this.pz = this.positions.getZ( i );
 
-                        this.positions.setXYZ(
-                            i,
-                            this.px + 1.5 * ( 0.50 - Math.random() ) * this.data.speed * this.time.delta * 0.01,
-                            this.py + 3.0 * ( 0.25 - Math.random() ) * this.data.speed * this.time.delta * 0.01,
-                            this.pz + 1.5 * ( 0.50 - Math.random() ) * this.data.speed * this.time.delta * 0.01
-                        );
+                    // falling down
+                    if ( this.data.direction < 0 ) {
 
-                    } else {
+                        if ( this.py > this.floorY ) {
 
-                        this.data.verticesDown += 1;
+                            const nextY = this.py + 3.0 * ( 0.20 - Math.random() ) * this.data.speed * dt * 0.01;
+                            this.positions.setXYZ(
+                                i,
+                                this.px + 1.5 * ( 0.50 - Math.random() ) * this.data.speed * dt * 0.01,
+                                Math.max( this.floorY, nextY ),
+                                this.pz + 1.5 * ( 0.50 - Math.random() ) * this.data.speed * dt * 0.01
+                            );
+
+                        } else {
+
+                            this.data.verticesDown += 1;
+
+                        }
+
+                    }
+
+                    // rising up
+                    if ( this.data.direction > 0 ) {
+
+                        this.ix = this.initialPositions.getX( i );
+                        this.iy = this.initialPositions.getY( i );
+                        this.iz = this.initialPositions.getZ( i );
+
+                        this.dx = Math.abs( this.px - this.ix );
+                        this.dy = Math.abs( this.py - this.iy );
+                        this.dz = Math.abs( this.pz - this.iz );
+
+                        this.d = this.dx + this.dy + this.dz;
+
+                        if ( this.d > 0.5 ) {
+
+                            const stepX = this.dx > 0.0001 ? Math.min(this.dx, this.data.speed * dt * ( 0.85 - Math.random() * 0.35 ) * 0.01) : 0;
+                            const stepY = this.dy > 0.0001 ? Math.min(this.dy, this.data.speed * dt * ( 1 + Math.random() ) * 0.01) : 0;
+                            const stepZ = this.dz > 0.0001 ? Math.min(this.dz, this.data.speed * dt * ( 0.85 - Math.random() * 0.35 ) * 0.01) : 0;
+
+                            this.positions.setXYZ(
+                                i,
+                                this.px - Math.sign( this.px - this.ix ) * stepX,
+                                this.py - Math.sign( this.py - this.iy ) * stepY,
+                                this.pz - Math.sign( this.pz - this.iz ) * stepZ
+                            );
+
+                        } else {
+
+                            this.positions.setXYZ( i, this.ix, this.iy, this.iz );
+                            this.data.verticesUp += 1;
+
+                        }
 
                     }
 
                 }
 
-                // rising up
-                if ( this.data.direction > 0 ) {
+                this.positions.needsUpdate = true;
+            }
 
-                    this.ix = this.initialPositions.getX( i );
-                    this.iy = this.initialPositions.getY( i );
-                    this.iz = this.initialPositions.getZ( i );
-
-                    this.dx = Math.abs( this.px - this.ix );
-                    this.dy = Math.abs( this.py - this.iy );
-                    this.dz = Math.abs( this.pz - this.iz );
-
-                    this.d = this.dx + this.dy + this.dx;
-
-                    if ( this.d > 1 ) {
-
-                        this.positions.setXYZ(
-                            i,
-                            this.px - ( this.px - this.ix ) / this.dx * this.data.speed * this.time.delta * ( 0.85 - Math.random() ) * 0.01,
-                            this.py - ( this.py - this.iy ) / this.dy * this.data.speed * this.time.delta * ( 1 + Math.random() ) * 0.01,
-                            this.pz - ( this.pz - this.iz ) / this.dz * this.data.speed * this.time.delta * ( 0.85 - Math.random() ) * 0.01
-                        );
-
-                    } else {
-
-                        this.data.verticesUp += 1;
-
-                    }
-
-                }
-
+            if ( this.data.direction > 0 && this.data.verticesUp >= this.count ) {
+                this.data.direction = 0;
             }
 
             // all vertices down (go up)
 
             if ( this.data.verticesDown >= this.count && this.animate === true) {
-                if ( this.data.delay <= 0 ) {
+                if ( this.data.delayMs <= 0 ) {
 
                     this.data.direction = 1;
-                    this.data.speed = 5;
+                    this.data.speed = 9;
                     this.data.verticesDown = 0;
-                    // this.data.delay = 1000;
+                    this.data.delayMs = 600;
 
                 } else {
 
-                    this.data.delay -= 1;
+                    this.data.delayMs -= dt;
 
                 }
 
@@ -242,8 +276,6 @@ export default class Hologram
             //     }
 
             // }
-
-            this.positions.needsUpdate = true;
 
         }
     }

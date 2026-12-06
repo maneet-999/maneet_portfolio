@@ -2,61 +2,62 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Jesse's Ramen</title>
+    <title>Maneet's Portfolio</title>
 
-    <meta name="description" content="Management Consultant at EY. Technology, AI and design enthusiast." />
+    <meta name="description" content="Machine Learning Engineer, Data Scientist, Statistician & AI Builder." />
 
-    <meta itemprop=name content="Jesse Zhou - Business, Technology and Design">
-    <meta itemprop="description" content="Management Consultant at EY. Technology, AI and design enthusiast.">
-    <meta itemprop="image" content=https://jesse-zhou.com/social/share-1200x630.png>
+    <meta itemprop=name content="Maneet's Portfolio">
+    <meta itemprop="description" content="Machine Learning Engineer, Data Scientist, Statistician & AI Builder.">
+    <meta itemprop="image" content="/static/social/share-1200x630.png">
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Jesse Zhou - Business, Technology and Design">
-    <meta name="twitter:description" content="Management Consultant at EY. Technology, AI and design enthusiast.">
-    <meta name="twitter:image" content="https://jesse-zhou.com/social/share-1200x600.png">
+    <meta name="twitter:title" content="Maneet's Portfolio">
+    <meta name="twitter:description" content="Machine Learning Engineer, Data Scientist, Statistician & AI Builder.">
+    <meta name="twitter:image" content="/static/social/share-1200x600.png">
 
-    <meta property="og:site_name" content="Jesse Zhou - Business, Technology and Design">
+    <meta property="og:site_name" content="Maneet's Portfolio">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://jesse-simon.com">
-    <meta property="og:title" content="Jesse Zhou - Business, Technology and Design">
-    <meta property="og:description" content="Management Consultant at EY. Technology, AI and design enthusiast.">
-    <meta property="og:image" content="https://jesse-zhou.com/social/share-1200x630.png">
+    <meta property="og:url" content="/">
+    <meta property="og:title" content="Maneet's Portfolio">
+    <meta property="og:description" content="Machine Learning Engineer, Data Scientist, Statistician & AI Builder.">
+    <meta property="og:image" content="/static/social/share-1200x630.png">
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <link rel="shortcut icon" href="/static/favicon/favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="/static/favicon/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/static/favicon/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/static/favicon/favicon-16x16.png">
     <link rel="manifest" href="/static/favicon/site.webmanifest">
-    <link rel="mask-icon" href="/static/favicon/safari-pinned-tab.svg" color="#9933ff">
-    <meta name="apple-mobile-web-app-title" content="Jesse's Ramen">
-    <meta name="application-name" content="Jesse's Ramen">
-    <meta name="msapplication-TileColor" content="#9933ff">
-    <meta name="theme-color" content="#ffffff">
+    <link rel="mask-icon" href="/static/favicon/safari-pinned-tab.svg" color="#ffd814">
+    <meta name="apple-mobile-web-app-title" content="Maneet's Portfolio">
+    <meta name="application-name" content="Maneet's Portfolio">
+    <meta name="msapplication-TileColor" content="#ffd814">
+    <meta name="theme-color" content="#000000">
 </head>
 <body>
     <canvas class="webgl"></canvas>
     <div class="overlay"></div>
     <div id="cooking">
-        <div class="bubble"></div>
-        <div class="bubble"></div>
-        <div class="bubble"></div>
-        <div class="bubble"></div>
-        <div class="bubble"></div>
-        <div id=area>
-            <div id="sides">
-                <div id="pan"></div>
-                <div id="handle"></div>
+        <div id="dumpling-loader-root">
+            <canvas
+                id="dumpling-loader-canvas"
+                width="400"
+                height="415"
+                role="img"
+                aria-label="Loading animation featuring a steaming bamboo basket and bouncing momos"
+            ></canvas>
+
+            <div id="loader-status" class="loader-status" aria-live="polite">
+                <span id="loader-status-text">YOUR MOMOS ARE BEING STEAMED</span>
+                <span class="loader-dots" aria-hidden="true">
+                    <span class="loader-dot" id="ellipsis-1">.</span>
+                    <span class="loader-dot" id="ellipsis-2">.</span>
+                    <span class="loader-dot" id="ellipsis-3">.</span>
+                </span>
+                <span id="loader-status-pct" class="loader-pct">0%</span>
             </div>
-            <div id="pancake">
-                <div id="pastry"></div>
-                <div id="pastry2"></div>
-                <div id="pastry3"></div>
-            </div>
-            
         </div>
-        <h1>Cooking Your Ramen... <span id="progressPercentage"></span>%</h1>
-        
     </div>
     <button class="start">START</button>
 

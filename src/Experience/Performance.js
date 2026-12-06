@@ -23,6 +23,7 @@ export default class Performance
         this.frameTime = 0
         this.lastLoop = new Date
         this.intervalSet = null
+        this.lowFpsStreak = 0
 
 
         this.windowOpen = true
@@ -54,24 +55,37 @@ export default class Performance
                 this.performanceCheck()
             }, 10000);
             this.intervalSet = true
+            // Skip immediate post-START frame spike before bloom/videos finish settling
+            return
         }
 
         // Check Performance
         this.frameRate = 1000/this.frameTime
         console.log(this.frameRate)
 
-        if (this.frameRate <= 20 && this.windowOpen === true) 
+        if(this.windowOpen !== true) return
+
+        if (this.frameRate <= 14) 
         {
-            this.disablebloom()
+            this.lowFpsStreak++
+            if(this.lowFpsStreak >= 3)
+            {
+                this.disablebloom()
+                this.pauseVideos()
+                this.removeReflections()
+            }
+        } else if (this.frameRate <= 24)
+        {
+            this.lowFpsStreak = 0
             this.pauseVideos()
             this.removeReflections()
-        } else if (this.frameRate <=30 && this.windowOpen === true)
+        } else if (this.frameRate <= 34)
         {
-            this.pauseVideos()
+            this.lowFpsStreak = 0
             this.removeReflections()
-        } else if (this.frameRate <= 40 && this.windowOpen === true)
+        } else
         {
-            this.removeReflections()
+            this.lowFpsStreak = 0
         }
         
     }
@@ -85,11 +99,12 @@ export default class Performance
         // change materials
         this.materials = this.experience.materials
 
-        this.experience.world.ramenShop.neonPink.material = this.materials.lightMatcapMaterial
-        this.experience.world.ramenShop.neonBlue.material = this.materials.neonBlueMatcapMaterial
-        this.experience.world.ramenShop.neonGreen.material = this.materials.neonGreenMatcapMaterial
-        this.experience.world.ramenShop.arcadeRim.material = new THREE.MeshBasicMaterial({color: new THREE.Color('#55FFFF')})
-        this.experience.world.ramenShop.poleLight.material = this.materials.lightMatcapMaterial
+        const shop = this.experience.world.ramenShop
+        if(shop.neonPink) shop.neonPink.traverse(c => { if(c.isMesh) c.material = this.materials.lightMatcapMaterial })
+        if(shop.neonBlue) shop.neonBlue.material = this.materials.neonBlueMatcapMaterial
+        if(shop.neonGreen) shop.neonGreen.material = this.materials.neonGreenMatcapMaterial
+        if(shop.arcadeRim) shop.arcadeRim.material = new THREE.MeshBasicMaterial({color: new THREE.Color('#55FFFF')})
+        if(shop.poleLight) shop.poleLight.material = this.materials.lightMatcapMaterial
         
     }
 

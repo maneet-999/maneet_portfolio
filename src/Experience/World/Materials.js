@@ -61,16 +61,22 @@ export default class Materials
         this.neonBlueMaterial = new THREE.MeshBasicMaterial({color: new THREE.Color('#00BBFF')})
         this.poleLightMaterial = new THREE.MeshBasicMaterial({color: new THREE.Color('#FF5EF1')})
         this.neonGreenMaterial = new THREE.MeshBasicMaterial({color: new THREE.Color('#56FF54')})
+
+        // momo sign warm neon-yellow / gold family
+        this.momoBodyNeonMaterial = new THREE.MeshBasicMaterial({color: new THREE.Color('#FFF44F')})
+        this.momoPleatNeonMaterial = new THREE.MeshBasicMaterial({color: new THREE.Color('#FFA812')})
+        this.momoSteamSideNeonMaterial = new THREE.MeshBasicMaterial({color: new THREE.Color('#FFD438')})
+        this.momoSteamCenterNeonMaterial = new THREE.MeshBasicMaterial({color: new THREE.Color('#FFF9A6')})
     } 
 
     mapTextures()
     {
 
         // map baked textures
-        this.ramenShopMaterial = new THREE.MeshBasicMaterial({ map: this.resources.items.ramenShopBakedTexture })
+        this.ramenShopMaterial = new THREE.MeshBasicMaterial({ map: this.resources.items.ramenShopBakedTexture, side: THREE.DoubleSide })
         this.machinesMaterial = new THREE.MeshBasicMaterial({ map: this.resources.items.machinesBakedTexture })
         this.floorMaterial = new THREE.MeshBasicMaterial({ map: this.resources.items.floorBakedTexture })
-        this.miscMaterial = new THREE.MeshBasicMaterial({ map: this.resources.items.miscBakedTexture })
+        this.miscMaterial = new THREE.MeshBasicMaterial({ map: this.resources.items.miscBakedTexture, side: THREE.DoubleSide })
         this.graphicsMaterial = new THREE.MeshBasicMaterial({ map: this.resources.items.graphicsBakedTexture })
 
         // map matcap textures
