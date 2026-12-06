@@ -192,13 +192,13 @@ export default class Controller
         {
             // EDIT: one link per project card (slot A1..B4 = projects1..8)
             const URLS = {
-                projects1: 'https://ab-audit-maneet.streamlit.app',
+                projects1: 'https://github.com/maneet-999/ab-audit',
                 projects2: 'https://github.com/maneet-999/earnings-deception-detector',
                 projects3: 'https://github.com/maneet-999',
                 projects4: 'https://github.com/maneet-999',
-                projects5: 'https://github.com/maneet-999',
-                projects6: 'https://github.com/maneet-999',
-                projects7: 'https://github.com/maneet-999',
+                projects5: 'https://github.com/maneet-999/ds-automation-agent',
+                projects6: 'https://github.com/maneet-999/india-cpi-time-series',
+                projects7: 'https://github.com/maneet-999/airjordan-resale-intelligence',
                 projects8: 'https://github.com/maneet-999'
             }
             const url = URLS[this.logic.mode]
